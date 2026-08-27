@@ -1,0 +1,398 @@
+/* =============================================================
+   Nazla Muthia — Landing Page Pribadi
+   Tugas 2: CSS Layouting Portofolio (CSS Grid + Flexbox)
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   1. CSS VARIABLES (min. 5 di :root)
+   ------------------------------------------------------------- */
+:root {
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-text: #1c2230;
+  --color-muted: #5b6472;
+  --color-primary: #3457d5;
+  --color-primary-dark: #223a9e;
+  --color-border: #e1e5ef;
+  --radius-base: 12px;
+  --spacing-unit: 1rem;
+  --font-heading: "Poppins", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --max-width: 1100px;
+}
+
+/* Bonus: Dark mode otomatis mengikuti preferensi sistem */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #10131a;
+    --color-surface: #1a1f2b;
+    --color-text: #e7eaf2;
+    --color-muted: #a2a9b8;
+    --color-primary: #6f8bff;
+    --color-primary-dark: #96a9ff;
+    --color-border: #2a3040;
+  }
+}
+
+/* -------------------------------------------------------------
+   2. GLOBAL RESET + box-sizing: border-box
+   ------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+
+  /* Grid untuk struktur utama halaman: header - main - footer */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* -------------------------------------------------------------
+   3. SITE HEADER (Flexbox — komponen #1)
+   ------------------------------------------------------------- */
+.site-header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: calc(var(--spacing-unit) * 1.5) var(--spacing-unit);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  text-align: center;
+}
+
+.site-header__title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  color: var(--color-primary-dark);
+}
+
+.site-header__subtitle {
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+/* Nav sebagai flex row */
+.nav__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.nav__link {
+  font-weight: 600;
+  color: var(--color-text);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav__link:hover,
+.nav__link:focus-visible {
+  background-color: var(--color-primary);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* -------------------------------------------------------------
+   4. MAIN LAYOUT (CSS Grid — struktur utama konten)
+   ------------------------------------------------------------- */
+.main-layout {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: calc(var(--spacing-unit) * 2) var(--spacing-unit);
+
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-areas:
+    "about   about"
+    "edu     goals"
+    "minat   goals"
+    "kontak  kontak";
+  gap: calc(var(--spacing-unit) * 1.5);
+}
+
+#tentang {
+  grid-area: about;
+}
+
+#pendidikan {
+  grid-area: edu;
+}
+
+#minat {
+  grid-area: minat;
+}
+
+.tujuan {
+  grid-area: goals;
+}
+
+#kontak {
+  grid-area: kontak;
+}
+
+/* Kartu generik untuk tiap section konten */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  padding: calc(var(--spacing-unit) * 1.5);
+}
+
+.card__title {
+  font-size: 1.4rem;
+  color: var(--color-primary-dark);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-primary);
+  display: inline-block;
+}
+
+/* -------------------------------------------------------------
+   5. TENTANG SAYA — Flexbox (komponen #2: foto + teks)
+   ------------------------------------------------------------- */
+.about__body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing-unit) * 1.5);
+  align-items: flex-start;
+}
+
+.about__photo {
+  flex: 0 0 160px;
+  border-radius: var(--radius-base);
+  border: 3px solid var(--color-primary);
+}
+
+.about__text {
+  flex: 1 1 260px;
+}
+
+.about__text p {
+  margin-bottom: 1rem;
+  color: var(--color-text);
+}
+
+.data-list {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.data-list__item strong {
+  color: var(--color-primary-dark);
+}
+
+/* -------------------------------------------------------------
+   6. PENDIDIKAN — Timeline sederhana
+   ------------------------------------------------------------- */
+.timeline {
+  display: grid;
+  gap: 1rem;
+}
+
+.timeline__item {
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-primary);
+}
+
+.timeline__item h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+  color: var(--color-text);
+}
+
+.timeline__item p,
+.timeline__item ul {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.timeline__item ul {
+  list-style: none;
+  margin-top: 0.35rem;
+}
+
+/* -------------------------------------------------------------
+   7. MINAT — Tag list (Flexbox)
+   ------------------------------------------------------------- */
+.interest-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.interest-list__item {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+}
+
+/* -------------------------------------------------------------
+   8. TUJUAN MASA DEPAN (aside)
+   ------------------------------------------------------------- */
+.goals__list {
+  list-style: decimal;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.5rem;
+  color: var(--color-text);
+}
+
+/* -------------------------------------------------------------
+   9. KONTAK — Flexbox untuk daftar kontak + form
+   ------------------------------------------------------------- */
+.contact__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact__item {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 480px;
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form__label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form__input,
+.form__textarea {
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+}
+
+.form__input:focus,
+.form__textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.form__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form__button {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.4rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.form__button:hover,
+.form__button:focus-visible {
+  background-color: var(--color-primary-dark);
+}
+
+/* -------------------------------------------------------------
+   10. FOOTER — Flexbox
+   ------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: calc(var(--spacing-unit) * 1.5);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* -------------------------------------------------------------
+   11. RESPONSIVE — Grid runtuh jadi 1 kolom di layar kecil
+   ------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "about"
+      "edu"
+      "minat"
+      "goals"
+      "kontak";
+  }
+
+  .about__photo {
+    flex: 0 0 120px;
+  }
+}
